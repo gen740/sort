@@ -1,8 +1,16 @@
 """Verify the published JSON directly, without relying on reproduce.py."""
+import argparse
 import json
 from pathlib import Path
 
-FILE = Path(__file__).with_name("Sort_100_1025_28.json")
+SIZES = {28: 1025, 26: 1029}
+
+
+def network_file(depth):
+    return Path(__file__).with_name(f"Sort_100_{SIZES[depth]}_{depth}.json")
+
+
+FILE = network_file(28)
 
 
 def require(ok, message):
@@ -10,15 +18,15 @@ def require(ok, message):
         raise ValueError(message)
 
 
-def read_network():
-    data = json.loads(FILE.read_text())
+def read_network(depth=28):
+    data = json.loads(network_file(depth).read_text())
     gates = data["nw"]
-    require(data["N"] == 100 and len(gates) == data["L"] == 1025, "size")
+    require(data["N"] == 100 and len(gates) == data["L"] == SIZES[depth], "size")
     ready = [0] * 100
     for a, b in gates:
         require(type(a) is int and type(b) is int and 0 <= a < b < 100, "wire")
         ready[a] = ready[b] = 1 + max(ready[a], ready[b])
-    require(max(ready) == data["D"] == 28, "depth")
+    require(max(ready) == data["D"] == depth, "depth")
     return gates
 
 
@@ -52,10 +60,15 @@ def check_product(groups, gates):
     return count
 
 
+def column_blocks(gates):
+    size = {1025: 130, 1029: 131}[len(gates)]
+    for start in range(0, 4 * size, size):
+        yield gates[start:start + size]
+
+
 def verify_sort(gates):
     columns = []
-    for start in range(0, 520, 130):
-        block = gates[start:start + 130]
+    for block in column_blocks(gates):
         wires = sorted({w for pair in block for w in pair})
         require(len(wires) == 25, "column width")
         columns.append(wires)
@@ -67,9 +80,9 @@ def verify_sort(gates):
         require(states == 2 * 3**12, "column coverage")
 
     # check_product also verifies that the four columns are disjoint.
-    states = check_product(columns, gates[520:])
+    states = check_product(columns, gates[-505:])
     require(states == 26**4, "suffix coverage")
-    print(f"PASS  100 inputs, 1025 comparators, depth 28. Suffix cases: {states}")
+    print(f"PASS  100 inputs, {len(gates)} comparators. Suffix cases: {states}")
 
 
 def run(bits, gates, skip=None):
@@ -84,8 +97,7 @@ def verify_join(gates):
     # For each witness, some comparator must cross the specified cut inside
     # the active interval. The candidate sets for the 97 cuts are disjoint.
     prefix, join = gates[:-97], gates[-97:]
-    columns = [sorted({i for pair in gates[k:k + 130] for i in pair})
-               for k in range(0, 520, 130)]
+    columns = [sorted({i for pair in block for i in pair}) for block in column_blocks(gates)]
     covered = set()
     cases = [(b, d) for d in (2, 3) for b in range(48)] + [(47, 4)]
     for b, d in cases:
@@ -106,8 +118,8 @@ def verify_join(gates):
     print("PASS  Fixed-prefix join needs exactly 97 comparators.")
 
 
-def verify_deletions(gates):
-    rows = FILE.with_suffix(".witnesses").read_text().splitlines()
+def verify_deletions(gates, path=FILE):
+    rows = path.with_suffix(".witnesses").read_text().splitlines()
     require(len(rows) == len(gates), "witness count")
     for k, row in enumerate(rows):
         index, word = row.split()
@@ -115,11 +127,15 @@ def verify_deletions(gates):
         require(int(index) == k and 0 <= x < 2**100, "witness format")
         bits = [(x >> i) & 1 for i in range(100)]
         require(run(bits, gates, k) != sorted(bits), f"bad witness {k}")
-    print("PASS  Each of the 1025 single deletions fails on its witness.")
+    print(f"PASS  Each of the {len(gates)} single deletions fails on its witness.")
 
 
 if __name__ == "__main__":
-    sequence = read_network()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--depth", type=int, choices=SIZES, default=28)
+    args = parser.parse_args()
+    sequence = read_network(args.depth)
+    print(f"PASS  Depth {args.depth}.")
     verify_sort(sequence)
     verify_join(sequence)
-    verify_deletions(sequence)
+    verify_deletions(sequence, network_file(args.depth))

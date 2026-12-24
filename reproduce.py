@@ -1,4 +1,5 @@
 """Print the 100-input network as JSON. Uses only the Python standard library."""
+import argparse
 import json
 
 # SorterHunter, N25L130D15. Source revisions and notices are in README.md.
@@ -22,6 +23,29 @@ COLUMN = [
     (17, 18), (4, 7), (6, 8), (9, 10), (11, 12), (13, 15), (14, 16),
     (17, 19), (18, 21), (4, 5), (6, 7), (8, 9), (10, 11), (12, 13),
     (14, 15), (16, 17), (18, 19), (20, 21),
+]
+
+# SorterHunter, N25L131D13. This variant saves two layers.
+COLUMN_13 = [
+    (0, 1), (2, 3), (4, 5), (6, 7), (8, 9), (10, 11), (12, 13),
+    (14, 15), (16, 17), (18, 19), (20, 21), (22, 23), (0, 2), (1, 3),
+    (4, 6), (5, 7), (8, 10), (9, 11), (12, 14), (13, 15), (16, 18),
+    (17, 19), (20, 22), (21, 24), (0, 4), (1, 5), (2, 6), (3, 7),
+    (8, 12), (9, 13), (10, 14), (11, 15), (16, 20), (21, 22), (23, 24),
+    (0, 8), (1, 12), (2, 10), (3, 14), (4, 9), (5, 13), (6, 11),
+    (7, 15), (17, 22), (18, 21), (19, 24), (1, 18), (3, 9), (5, 17),
+    (6, 20), (7, 13), (11, 14), (12, 22), (15, 24), (21, 23), (1, 16),
+    (3, 12), (5, 21), (6, 18), (7, 11), (10, 17), (14, 23), (19, 20),
+    (0, 1), (2, 5), (4, 16), (6, 8), (7, 18), (9, 21), (10, 14),
+    (11, 13), (12, 19), (15, 23), (20, 22), (1, 2), (3, 5), (4, 6),
+    (7, 9), (8, 12), (10, 16), (11, 20), (13, 22), (14, 17), (15, 18),
+    (19, 21), (1, 4), (2, 6), (3, 7), (5, 9), (8, 10), (11, 14),
+    (12, 16), (13, 17), (15, 19), (18, 20), (22, 23), (2, 4), (3, 8),
+    (5, 10), (7, 12), (9, 16), (11, 15), (13, 19), (14, 21), (17, 18),
+    (20, 22), (3, 4), (5, 8), (6, 7), (9, 12), (10, 11), (13, 16),
+    (14, 15), (17, 19), (18, 21), (5, 6), (7, 8), (9, 10), (11, 12),
+    (13, 14), (15, 16), (17, 18), (20, 21), (4, 5), (6, 7), (8, 9),
+    (10, 11), (12, 13), (14, 15), (16, 17), (18, 19),
 ]
 
 # SortForge, M4_C4_13_150_8. The four columns and thirteen rows are sorted.
@@ -74,12 +98,12 @@ def grid12():
             yield start + i, start + j
 
 
-def build():
+def build(sorter=COLUMN):
     even = list(range(0, 96, 2)) + [96, 97, 98, 99]
     odd = list(range(1, 96, 2))
     for c in range(4):
         column = [(even, odd)[r % 2][4 * (r // 2) + c] for r in range(25)]
-        for i, j in COLUMN:
+        for i, j in sorter:
             yield column[i], column[j]
 
     for wires, grid in [(even, GRID13), (odd, grid12())]:
@@ -96,7 +120,10 @@ def build():
 
 
 if __name__ == "__main__":
-    network = list(build())
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--depth", type=int, choices=(26, 28), default=28)
+    args = parser.parse_args()
+    network = list(build(COLUMN_13 if args.depth == 26 else COLUMN))
     ready = [0] * 100
     for i, j in network:
         ready[i] = ready[j] = 1 + max(ready[i], ready[j])

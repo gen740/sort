@@ -1,7 +1,7 @@
 """Check the included RUP-only LRAT proof, or print its SAT instance."""
+import argparse
 import gzip
-import sys
-from verify import FILE, read_network, require
+from verify import SIZES, network_file, read_network, require
 
 
 def inversion_formula(gates):
@@ -77,13 +77,15 @@ def check(n, clauses, stream):
 
 
 if __name__ == "__main__":
-    n, clauses = inversion_formula(read_network())
-    if sys.argv[1:] == ["--cnf"]:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--depth", type=int, choices=SIZES, default=28)
+    parser.add_argument("--cnf", action="store_true")
+    args = parser.parse_args()
+    n, clauses = inversion_formula(read_network(args.depth))
+    if args.cnf:
         print("p cnf", n, len(clauses))
         for clause in clauses:
             print(*clause, 0)
-    elif len(sys.argv) == 1:
-        with gzip.open(FILE.with_suffix(".lrat.gz"), "rb") as stream:
-            check(n, clauses, stream)
     else:
-        sys.exit("usage: python3 proof.py [--cnf]")
+        with gzip.open(network_file(args.depth).with_suffix(".lrat.gz"), "rb") as stream:
+            check(n, clauses, stream)

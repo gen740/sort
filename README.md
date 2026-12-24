@@ -1,19 +1,28 @@
-# A 100-input sorting network with 1,025 comparators in 28 layers
+# 100-input sorting networks in 26 and 28 layers
 
 > [!NOTE]
 > I (gen740) used Astra 6.3 for this work. I have not yet reviewed every part of the circuit, code, and proofs myself.
 
-[Comparator list](Sort_100_1025_28.json) · [Construction](reproduce.py) · [Direct verification](verify.py) · [LRAT proof](Sort_100_1025_28.lrat.gz)
+| Comparators | Layers | Circuit | Proof | Single deletions |
+|---:|---:|---|---|---|
+| **1,025** | 28 | [JSON](Sort_100_1025_28.json) | [LRAT](Sort_100_1025_28.lrat.gz) | [Witnesses](Sort_100_1025_28.witnesses) |
+| 1,029 | **26** | [JSON](Sort_100_1029_26.json) | [LRAT](Sort_100_1029_26.lrat.gz) | [Witnesses](Sort_100_1029_26.witnesses) |
 
-This construction gives **S(100) ≤ 1,025**. It saves **6 comparators and 4 layers** relative to the [1,031-comparator, 32-layer network](https://github.com/iwiwi/algorithm-proofs/blob/0fc79fc323bea0cfd62cad432a3cd0c9507f429f/02-Smaller-sorting-networks-for-23-input-sizes/networks/small/Sort_100_1031_32.json) in [*Smaller sorting networks for 23 input sizes*, Table 1, 22 December 2026](https://hexagonmath.org/pdf/2612.05751v1#page=2). The comparison concerns these two explicit circuits. The minimum possible size for 100 inputs remains open here.
+[Construction](reproduce.py) · [Direct verification](verify.py) · [Proof checker](proof.py) · [Run the checks](#reproduce-and-check)
+
+The 28-layer construction gives **S(100) ≤ 1,025**. It saves **6 comparators and 4 layers** relative to the [1,031-comparator, 32-layer network](https://github.com/iwiwi/algorithm-proofs/blob/0fc79fc323bea0cfd62cad432a3cd0c9507f429f/02-Smaller-sorting-networks-for-23-input-sizes/networks/small/Sort_100_1031_32.json) in [*Smaller sorting networks for 23 input sizes*, Table 1, 22 December 2026](https://hexagonmath.org/pdf/2612.05751v1#page=2). The comparison concerns these two explicit circuits. The minimum possible size for 100 inputs remains open here.
 
 > [!TIP]
 > **Follow-up · [Nine sorting networks, from 100 to 524,288 inputs](networks/README.md)**
 > The collection includes this 100-input circuit and eight more. Each uses fewer comparators at equal or lower depth than its entry in Table 1 of the paper above. For example, the [4,096-input construction](networks/PROOF.md#4096-inputs) goes from 133,119 comparators in 90 layers to **133,111 in 86**. [Check the circuits and proofs](networks/README.md#verify-the-results) with Python.
 
+## 26-layer variant
+
+**December 24, 2026.** The 26-layer network trades four extra comparators for two fewer layers. Each of the four columns uses [Dobbelaere’s 131-comparator, 13-layer sorter](https://bertdobbelaere.github.io/sorting_networks.html#N25L131D13) in place of the 130-comparator, 15-layer sorter. The last 505 comparisons are identical in both networks. The total is $4 \times 131 + 505 = 1{,}029$.
+
 ## Circuit versions
 
-All three versions were published on **December 24, 2026**. Each link pins the circuits, proofs and verification code to the same commit.
+These earlier versions were published on **December 24, 2026**. Each link pins the circuits, proofs and verification code to the same commit.
 
 | Version | Commit | What changed |
 |---|---|---|
@@ -21,7 +30,7 @@ All three versions were published on **December 24, 2026**. Each link pins the c
 | Update 1 | [`06b50b1`](https://github.com/gen740/sort/tree/06b50b1f7b63199bd0ff75e90ceb8ab43967d8e8/networks) | Added eight input sizes. The first 524,288-input network used 43,850,457 comparators in 214 layers. |
 | Original | [`cc0af96`](https://github.com/gen740/sort/tree/cc0af965612c1688956d47c0bd573498fa4b2dc8) | Published the 100-input network with 1,025 comparators in 28 layers. |
 
-## 100-input construction
+## 28-layer construction
 
 ![Four 25-input sorters feed two grid mergers and a final 97-comparator join.](construction.svg)
 
@@ -39,11 +48,15 @@ Run these commands in the repository root with Python 3.9 or later. All three sc
 python3 -B reproduce.py | cmp - Sort_100_1025_28.json
 python3 -B verify.py
 python3 -B proof.py
+
+python3 -B reproduce.py --depth 26 | cmp - Sort_100_1029_26.json
+python3 -B verify.py --depth 26
+python3 -B proof.py --depth 26
 ```
 
-The first command regenerates the JSON byte for byte. The second reads the published circuit directly and checks the construction, the bound on the final join, and every single deletion. The third checks the compressed proof independently of the decomposition. To generate the full SAT instance for an external solver, run `python3 -B proof.py --cnf > sort100.cnf`.
+The default is 28 layers. In each group, the first command regenerates the JSON byte for byte. The second reads the published circuit directly and checks the construction, the bound on the final join, and every single deletion. The third checks the compressed proof independently of the decomposition. To generate the full SAT instance for an external solver, run `python3 -B proof.py --cnf > sort100.cnf`.
 
-The JSON field `nw` lists pairs of zero-based wire indices in execution order. For each pair $(i,j)$ with $i<j$, write the minimum to $i$ and the maximum to $j$. Start all wire depths at zero. For each comparison, assign both wires one plus the larger of their previous depths. The maximum is 28.
+The JSON field `nw` lists pairs of zero-based wire indices in execution order. For each pair $(i,j)$ with $i<j$, write the minimum to $i$ and the maximum to $j$. Start all wire depths at zero. For each comparison, assign both wires one plus the larger of their previous depths. The maximum is 28 for 1,025 comparisons and 26 for 1,029.
 
 ## Construction
 
@@ -51,7 +64,7 @@ Start with four independent 25-input sorters. In each sorted column, split the z
 
 The two resulting grids are sorted along both axes. Merge each grid into row-major order. In the 12-row grid, first group rows by their index modulo four. Each group is a three-row grid with a 12-comparator merger. The first comparator can run while the middle wires of the row sorters are still busy. Join these four groups with 85 comparisons.
 
-| Part | Comparators |
+| Part | Comparators in the 28-layer network |
 | --- | ---: |
 | Four 25-input sorters | 4 × 130 = 520 |
 | Even ranks | 13 × 5 + 150 = 215 |
@@ -59,7 +72,7 @@ The two resulting grids are sorted along both axes. Merge each grid into row-maj
 | Final join | 48 + 48 + 1 = 97 |
 | **Total** | **1,025** |
 
-The circuit uses the [25-input sorter from Bert Dobbelaere's table](https://bertdobbelaere.github.io/sorting_networks_extended.html#N25L130D15), the [13-row grid merger](https://github.com/sortforge/sortforge/blob/ee56ffc54d3c01e831dd446a7a3c6887c7933ec9/records/sorting/M4_C4_13_150_8.json), and the 85-comparator join from [SortForge's 96-input network](https://github.com/sortforge/sortforge/blob/ee56ffc54d3c01e831dd446a7a3c6887c7933ec9/records/sorting/Sort_96_959_28.json). The 12-comparator cell was selected using SAT with wire arrival constraints. The construction uses sorting-specific structure and public components.
+The 28-layer network uses the [25-input sorter from Bert Dobbelaere's table](https://bertdobbelaere.github.io/sorting_networks_extended.html#N25L130D15), the [13-row grid merger](https://github.com/sortforge/sortforge/blob/ee56ffc54d3c01e831dd446a7a3c6887c7933ec9/records/sorting/M4_C4_13_150_8.json), and the 85-comparator join from [SortForge's 96-input network](https://github.com/sortforge/sortforge/blob/ee56ffc54d3c01e831dd446a7a3c6887c7933ec9/records/sorting/Sort_96_959_28.json). The 12-comparator cell was selected using SAT with wire arrival constraints. The construction uses sorting-specific structure and public components.
 
 ## Correctness
 
@@ -67,7 +80,12 @@ Thresholding commutes with minimum and maximum. If an output contains an inversi
 
 **Finite verification.** In each 25-input sorter, the first 12 comparators are disjoint and leave one wire untouched. Their image is exactly $2 \cdot 3^{12}=1{,}062{,}882$ words. The verifier checks the remaining comparisons on each of these words for each column. It checks that the four columns partition the inputs. Each sorted column is determined by its zero count, so only $26^4=456{,}976$ tuples reach the remaining 505 comparators. The verifier checks every tuple, using a bit of a Python integer for each case.
 
-**Whole-circuit certificate.** The SAT instance has 100 free input variables. Two new variables encode the AND and OR at each comparator. The final constraint requires at least one adjacent pair of outputs to be 1, 0. The resulting formula has 2,249 variables and 6,448 clauses. CaDiCaL 2.1.3 produced an LRAT certificate of unsatisfiability. [proof.py](proof.py) checks all 50,779 derived clauses by reverse unit propagation, including the empty clause.
+**Whole-circuit certificate.** The SAT instance has 100 free input variables. Two new variables encode the AND and OR at each comparator. The final constraint requires at least one adjacent pair of outputs to be 1, 0. CaDiCaL 2.1.3 produced the original 28-layer certificate. [proof.py](proof.py) checks each LRAT certificate by reverse unit propagation, including the final empty clause.
+
+| Layers | SAT variables | Clauses | Checked derivations |
+|---:|---:|---:|---:|
+| 28 | 2,249 | 6,448 | 50,779 |
+| 26 | 2,257 | 6,472 | 50,693 |
 
 ## Why the final 97 comparisons suffice
 
@@ -77,7 +95,7 @@ Suppose $B$ has $b$ zeros. Each column contributes either the same number of zer
 
 ## A matching lower bound for this join
 
-Fix the first 928 comparisons and the physical wire order. Allow any number of layers of ascending comparators. **Every correct completion needs at least 97 comparisons.**
+Fix the prefix (928 comparisons for 28 layers or 932 for 26 layers) and the physical wire order. Allow any number of layers of ascending comparators. **Every correct completion needs at least 97 comparisons.**
 
 For any $b$ from 0 to 47, choose four integers between 0 and 12 summing to $b$. Give column $j$ twice its chosen integer in zeros, plus one more zero in each of any $d$ columns. This realizes all cases below. Leading zeros and trailing ones cannot move under ascending comparisons. Write $p=2b+1$.
 
@@ -90,7 +108,7 @@ For any $b$ from 0 to 47, choose four integers between 0 and 12 summing to $b$. 
 
 In the second row each cut requires a left endpoint in $\{p,p+1\}$ and a right endpoint in $\{p+2,p+3\}$. The left endpoint sets are disjoint for distinct $b$. The only adjacent pair that crosses each cut starts at an even index, so none of the first row's odd-starting pairs can serve. Neither row reaches beyond wire 96. The last two requirements have distinct right endpoints. Thus these 97 sets of candidate comparisons are pairwise disjoint. The verifier checks the disjointness and reachability directly.
 
-**Single deletions.** The [witness file](Sort_100_1025_28.witnesses) gives one failing input for each comparator removed in isolation. Each line contains a zero-based comparator index and a hexadecimal word with wire 0 in the least significant bit. These witnesses and the fixed-prefix bound leave open the possibility of a smaller circuit with different wiring.
+**Single deletions.** Each witness file in the table at the top gives one failing input for each comparator removed in isolation. Each line contains a zero-based comparator index and a hexadecimal word with wire 0 in the least significant bit. These witnesses and the fixed-prefix bound leave open the possibility of a smaller circuit with different wiring.
 
 <details>
 <summary>Notices for the reused SorterHunter and SortForge components</summary>
