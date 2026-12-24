@@ -11,9 +11,17 @@ This construction gives **S(100) ≤ 1,025**. It saves **6 comparators and 4 lay
 > **Follow-up · [Nine sorting networks, from 100 to 524,288 inputs](networks/README.md)**
 > The collection includes this 100-input circuit and eight more. Each uses fewer comparators at equal or lower depth than its entry in Table 1 of the paper above. For example, the [4,096-input construction](networks/PROOF.md#4096-inputs) goes from 133,119 comparators in 90 layers to **133,111 in 86**. [Check the circuits and proofs](networks/README.md#verify-the-results) with Python.
 
-**December 24, 2026 · [Three further reductions](networks/README.md#three-further-reductions)**
+## Circuit versions
 
-The 16,384-, 262,144- and 524,288-input networks now use 2, 6 and 12 fewer comparators, respectively, at the same depths as in the first release of the nine networks.
+All three versions were published on **December 24, 2026**. Each link pins the circuits, proofs and verification code to the same commit.
+
+| Version | Commit | What changed |
+|---|---|---|
+| Update 2 | [`5008daf`](https://github.com/gen740/sort/tree/5008daf8b9f3458ebbc4ce3ef3a9305645a21dd2/networks) | [Three further reductions](networks/README.md#three-further-reductions) at unchanged depths. The 524,288-input network now uses 43,850,445 comparators in 214 layers. |
+| Update 1 | [`06b50b1`](https://github.com/gen740/sort/tree/06b50b1f7b63199bd0ff75e90ceb8ab43967d8e8/networks) | Added eight input sizes. The first 524,288-input network used 43,850,457 comparators in 214 layers. |
+| Original | [`cc0af96`](https://github.com/gen740/sort/tree/cc0af965612c1688956d47c0bd573498fa4b2dc8) | Published the 100-input network with 1,025 comparators in 28 layers. |
+
+## 100-input construction
 
 ![Four 25-input sorters feed two grid mergers and a final 97-comparator join.](construction.svg)
 

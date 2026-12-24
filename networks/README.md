@@ -23,9 +23,9 @@ Size counts compare-exchange operations. Depth counts parallel layers respecting
 
 ## Three further reductions
 
-**December 24, 2026.** These three networks now use fewer comparators than in the [first release of the nine networks](https://github.com/gen740/sort/tree/06b50b1f7b63199bd0ff75e90ceb8ab43967d8e8/networks). Their depths are unchanged.
+**December 24, 2026.** Three of the nine networks now use fewer comparators at the same depths. The column links open each version with its matching proofs and verification code. See [all circuit versions](../README.md#circuit-versions).
 
-| Inputs | First release | This revision | Further savings | Depth |
+| Inputs | Update 1 · [`06b50b1`](https://github.com/gen740/sort/tree/06b50b1f7b63199bd0ff75e90ceb8ab43967d8e8/networks) | Update 2 · [`5008daf`](https://github.com/gen740/sort/tree/5008daf8b9f3458ebbc4ce3ef3a9305645a21dd2/networks) | Further savings | Depth |
 |---:|---:|---:|---:|---:|
 | 16,384 | 731,729 | 731,727 | 2 | 119 |
 | 262,144 | 19,616,369 | 19,616,363 | 6 | 192 |
