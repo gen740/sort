@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1160" height="438" viewBox="0 0 1160 438" role="img"><title>Construction of a 100-input sorting network</title>
+<rect width="1160" height="438" rx="18" fill="#f7f9fc"/>
+<text x="36" y="45" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="29" font-weight="700" fill="#142c44">100 inputs</text>
+<text x="1124" y="44" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="end" font-size="23" font-weight="600" fill="#142c44">1,025 comparators   /   28 layers</text>
+<path d="M36 67H1124" fill="none" stroke="#d1dbe6" stroke-width="1.5" opacity="1"/>
+<text x="36" y="105" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="20" font-weight="700" fill="#245cc5">01    Sort four columns</text>
+<text x="417" y="105" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="20" font-weight="700" fill="#142c44">02    Merge by rank</text>
+<text x="844" y="105" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="20" font-weight="700" fill="#b44b13">03    Join</text>
+<rect x="36" y="132" width="237" height="46" rx="9" stroke="#b0c9f6" stroke-width="1.5" fill="#e7efff"/>
+<text x="54" y="162" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="20" font-weight="600" fill="#142c44">25 inputs</text>
+<text x="252" y="162" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="end" font-size="20" font-weight="700" fill="#245cc5">130</text>
+<path d="M273 148 C340 148 353 154 417 154" fill="none" stroke="#007970" stroke-width="2.7" opacity="0.83"/>
+<path d="M273 162 C340 162 353 280 417 280" fill="none" stroke="#7741b4" stroke-width="2.7" opacity="0.83"/>
+<rect x="36" y="193" width="237" height="46" rx="9" stroke="#b0c9f6" stroke-width="1.5" fill="#e7efff"/>
+<text x="54" y="223" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="20" font-weight="600" fill="#142c44">25 inputs</text>
+<text x="252" y="223" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="end" font-size="20" font-weight="700" fill="#245cc5">130</text>
+<path d="M273 209 C340 209 353 173 417 173" fill="none" stroke="#007970" stroke-width="2.7" opacity="0.83"/>
+<path d="M273 223 C340 223 353 299 417 299" fill="none" stroke="#7741b4" stroke-width="2.7" opacity="0.83"/>
+<rect x="36" y="254" width="237" height="46" rx="9" stroke="#b0c9f6" stroke-width="1.5" fill="#e7efff"/>
+<text x="54" y="284" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="20" font-weight="600" fill="#142c44">25 inputs</text>
+<text x="252" y="284" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="end" font-size="20" font-weight="700" fill="#245cc5">130</text>
+<path d="M273 270 C340 270 353 192 417 192" fill="none" stroke="#007970" stroke-width="2.7" opacity="0.83"/>
+<path d="M273 284 C340 284 353 318 417 318" fill="none" stroke="#7741b4" stroke-width="2.7" opacity="0.83"/>
+<rect x="36" y="315" width="237" height="46" rx="9" stroke="#b0c9f6" stroke-width="1.5" fill="#e7efff"/>
+<text x="54" y="345" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="20" font-weight="600" fill="#142c44">25 inputs</text>
+<text x="252" y="345" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="end" font-size="20" font-weight="700" fill="#245cc5">130</text>
+<path d="M273 331 C340 331 353 211 417 211" fill="none" stroke="#007970" stroke-width="2.7" opacity="0.83"/>
+<path d="M273 345 C340 345 353 337 417 337" fill="none" stroke="#7741b4" stroke-width="2.7" opacity="0.83"/>
+<rect x="417" y="132" width="298" height="103" rx="10" stroke="#8ccabc" stroke-width="1.5" fill="#e1f5ef"/>
+<text x="438" y="164" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="21" font-weight="700" fill="#007970">A    Even ranks</text>
+<text x="438" y="192" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="18" font-weight="400" fill="#142c44">4 columns of 13</text>
+<text x="438" y="217" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="19" font-weight="600" fill="#007970">65 + 150 = 215</text>
+<path d="M715 183 C790 183 771 211 844 211" fill="none" stroke="#007970" stroke-width="3" opacity="1"/>
+<text x="771" y="176" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" font-size="18" font-weight="700" fill="#007970">52</text>
+<rect x="417" y="258" width="298" height="103" rx="10" stroke="#c8afed" stroke-width="1.5" fill="#f0eafd"/>
+<text x="438" y="290" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="21" font-weight="700" fill="#7741b4">B    Odd ranks</text>
+<text x="438" y="318" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="18" font-weight="400" fill="#142c44">4 columns of 12</text>
+<text x="438" y="343" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="19" font-weight="600" fill="#7741b4">60 + 133 = 193</text>
+<path d="M715 309 C790 309 771 281 844 281" fill="none" stroke="#7741b4" stroke-width="3" opacity="1"/>
+<text x="771" y="335" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" font-size="18" font-weight="700" fill="#7741b4">48</text>
+<rect x="844" y="132" width="128" height="229" rx="10" stroke="#f0b68e" stroke-width="1.5" fill="#ffede2"/>
+<text x="908" y="222" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" font-size="20" font-weight="600" fill="#b44b13">48 + 48</text>
+<text x="908" y="248" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" font-size="20" font-weight="600" fill="#b44b13">+ 1</text>
+<text x="908" y="290" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" font-size="32" font-weight="700" fill="#b44b13">97</text>
+<path d="M972 246H1021" fill="none" stroke="#142c44" stroke-width="2.8" opacity="1"/>
+<path d="M1014 239l13 7-13 7z" fill="#142c44"/>
+<text x="1078" y="240" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" font-size="25" font-weight="700" fill="#142c44">100</text>
+<text x="1078" y="266" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="middle" font-size="19" font-weight="500" fill="#51677d">sorted</text>
+<text x="36" y="403" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="20" font-weight="700" fill="#245cc5">4 × 130 = 520</text>
+<text x="417" y="403" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="20" font-weight="700" fill="#142c44">215 + 193 = 408</text>
+<text x="844" y="403" font-family="Helvetica Neue,Arial,sans-serif" text-anchor="start" font-size="21" font-weight="700" fill="#142c44">520 + 408 + 97 = 1,025</text>
+</svg>
