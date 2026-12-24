@@ -1,5 +1,8 @@
 # A 100-input sorting network with 1,025 comparators in 28 layers
 
+> [!NOTE]
+> I (gen740) used Astra 6.3 for this work. I have not yet reviewed every part of the circuit, code, and proofs myself.
+
 [Comparator list](Sort_100_1025_28.json) · [Construction](reproduce.py) · [Direct verification](verify.py) · [LRAT proof](Sort_100_1025_28.lrat.gz)
 
 This construction gives **S(100) ≤ 1,025**. It saves **6 comparators and 4 layers** relative to the [1,031-comparator, 32-layer network](https://github.com/iwiwi/algorithm-proofs/blob/0fc79fc323bea0cfd62cad432a3cd0c9507f429f/02-Smaller-sorting-networks-for-23-input-sizes/networks/small/Sort_100_1031_32.json) in [*Smaller sorting networks for 23 input sizes*, Table 1, 22 December 2026](https://hexagonmath.org/pdf/2612.05751v1#page=2). The comparison concerns these two explicit circuits. The minimum possible size for 100 inputs remains open here.
