@@ -72,13 +72,23 @@ At side 32, the four children and join use 11,263 comparisons before a further t
 
 ## Conditional edits
 
-In the affected layouts, wire 1 is the first cell of the second row. It can only receive a minimum. Its opposite, wire $N-2$, can only receive a maximum. The verifier checks the port directions. The edit schedule in [edits.json](parts/edits.json) replaces comparisons on these two wires and preserves the order of all others. Each entry gives a zero-based insertion position in the unedited merger and a partner wire. For the high end, the partner is counted from the opposite end.
+In the affected layouts, wire 1 is the first cell of the second row. It can only receive a minimum. Its opposite, wire $N-2$, can only receive a maximum. The verifier checks the port directions. The edit schedule in [edits.json](parts/edits.json) replaces comparisons on these two wires and preserves the order of all others. Each entry gives a zero-based insertion position in the merger entering that edit pass and a partner wire. For the high end, the partner is counted from the opposite end.
 
 - If wire 1 starts at zero and wire $N-2$ at one, every affected comparison is an identity operation throughout the merger.
 - If wire 1 starts at one, the diagram has no zeros below the first row. For $m$ columns, only the $m+1$ possible zero counts in that row remain.
 - If wire $N-2$ starts at zero, reflect and complement to get the same argument at the other end.
 
 The checker runs the actual merger containing both edits on every case in the last two branches. These branches and the identity case cover all possible inputs. They are also used for a preliminary change inside the 1,536-input construction.
+
+### The third row
+
+For the 16,384- and 262,144-input mergers, apply a second pass to the result of the wire 1 edit. Here $N=4m^2$ and the first three rows occupy wires $4j$, $4j+1$ and $4j+2$ for $0 \le j < m$. The entries marked `row3` in [edits.json](parts/edits.json) replace the comparisons on wires $2$ and $N-3$. The verifier checks that wire $2$ only receives minima and wire $N-3$ only receives maxima, both before and after the edit.
+
+If these wires start at zero and one respectively, every removed or inserted comparator acts as the identity. The other comparisons retain their order, so the output agrees with the already verified merger.
+
+If wire $2$ starts at one, the first cell of the third row is one. Row and column order force every cell from the third row onward to be one. The zeros occupy prefixes of the first two rows, of lengths $a$ and $b$ with $0 \le b \le a \le m$. This gives exactly $(m+1)(m+2)/2$ diagrams. The verifier runs the revised merger on all of them and checks that every output is sorted. If wire $N-3$ starts at zero, reflection and complementation give the same test on the reflected merger. This covers every remaining input.
+
+For $m=64$ the checker tests 2,145 diagrams per end, replacing ten comparisons with eight. For $m=256$ it tests 33,153 per end, replacing fourteen comparisons with eight. The 524,288-input construction interleaves two copies of the latter merger, one reflected. Its outer edit uses insertion positions in this revised stream. The verifier rechecks that edit after the join, so the two copies together save twelve comparisons.
 
 ## How the pieces fit
 
@@ -88,10 +98,10 @@ The checker runs the actual merger containing both edits on every case in the la
 | 761 | Start with 48 × 16. Fill the bottom seven cells of the last column with sentinels larger than every key. Use fifteen 48-input sorters, one 41-input sorter, forty-one 16-input sorters and seven 15-input sorters. Remove the 24 merger comparisons that see a sentinel. |
 | 1,536 | Use 96 × 16, built from the 12 × 16 base by four-way and two-way splits. Check reflected blocks, terminal edits and 17 conditional cases per end. The 96-input sorter has 959 comparisons in 25 layers. |
 | 4,096 | Use 256 × 16 with two 2,048-wire mergers and 17 conditional cases per end. |
-| 16,384 | Use 256 × 64, four children of side 64, the 33-wire terminal edit and 65 conditional cases per end. |
+| 16,384 | Use 256 × 64, four children of side 64, the 33-wire terminal edit and two conditional checks of 65 and 2,145 cases per end. |
 | 32,768 | Use 256 × 128, two children of side 128, the 33-wire terminal edit and 129 conditional cases per end. |
 | 131,072 | Use 512 × 256 and two children of side 256. Skip the final 33-wire replacement and check 257 conditional cases per end. |
-| 262,144 | Use 1,024 × 256 and four children of side 256. Apply the terminal replacement and check 257 conditional cases per end. |
+| 262,144 | Use 1,024 × 256 and four children of side 256. Apply the terminal replacement and check 257 then 33,153 conditional cases per end. |
 | 524,288 | Use 2,048 × 256 and two copies of the preceding merger, reflecting the even copy. Join the two groups and check 257 conditional cases per end. |
 
 In the 761-input construction, a real key paired with a sentinel has a known route. At a comparison of two real keys the verifier emits the two live labels in increasing order and follows the smaller label through the minimum port. It checks that the real labels finish in identity order followed by the seven sentinels. This accounts for every output wire.

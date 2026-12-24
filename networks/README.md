@@ -13,13 +13,25 @@ This collection adds eight networks to the [original 100-input example](../READM
 | [761](circuits/Sort_761_16046_59.u32le.xz) | 16,052 | **16,046** | 6 | 60 | 59 |
 | [1,536](circuits/Sort_1536_39651_69.u32le.xz) | 39,653 | **39,651** | 2 | 73 | 69 |
 | [4,096](circuits/Sort_4096_133111_86.u32le.xz) | 133,119 | **133,111** | 8 | 90 | 86 |
-| [16,384](circuits/Sort_16384_731729_119.u32le.xz) | 731,731 | **731,729** | 2 | 119 | 119 |
+| [16,384](circuits/Sort_16384_731727_119.u32le.xz) | 731,731 | **731,727** | 4 | 119 | 119 |
 | [32,768](circuits/Sort_32768_1683911_136.u32le.xz) | 1,683,915 | **1,683,911** | 4 | 138 | 136 |
 | [131,072](circuits/Sort_131072_8715143_165.u32le.xz) | 8,715,151 | **8,715,143** | 8 | 165 | 165 |
-| [262,144](circuits/Sort_262144_19616369_192.u32le.xz) | 19,616,373 | **19,616,369** | 4 | 193 | 192 |
-| [524,288](circuits/Sort_524288_43850457_214.u32le.xz) | 43,850,475 | **43,850,457** | 18 | 215 | 214 |
+| [262,144](circuits/Sort_262144_19616363_192.u32le.xz) | 19,616,373 | **19,616,363** | 10 | 193 | 192 |
+| [524,288](circuits/Sort_524288_43850445_214.u32le.xz) | 43,850,475 | **43,850,445** | 30 | 215 | 214 |
 
 Size counts compare-exchange operations. Depth counts parallel layers respecting the order on each wire. These are circuit metrics. Execution time also depends on the machine and implementation.
+
+## Three further reductions
+
+**December 24, 2026.** These three networks now use fewer comparators than in the [first release of the nine networks](https://github.com/gen740/sort/tree/06b50b1f7b63199bd0ff75e90ceb8ab43967d8e8/networks). Their depths are unchanged.
+
+| Inputs | First release | This revision | Further savings | Depth |
+|---:|---:|---:|---:|---:|
+| 16,384 | 731,729 | 731,727 | 2 | 119 |
+| 262,144 | 19,616,369 | 19,616,363 | 6 | 192 |
+| 524,288 | 43,850,457 | 43,850,445 | 12 | 214 |
+
+The [revised merger](PROOF.md#the-third-row) saves six comparators at 262,144 inputs. The largest network uses it twice, once reflected, so the saving doubles.
 
 ## Verify the results
 
@@ -33,7 +45,7 @@ python3 -B -S networks/verify.py 4096
 python3 -B -S networks/verify.py
 ```
 
-A successful run prints a `PASS` line for each requested size, including the number of comparators, depth and SHA-256 of the decoded stream. The verifier reconstructs the networks from [components](parts/blocks.json) and [edits](parts/edits.json) and compares all 74,787,442 pairs in order. It checks the end of each file as well. It does not read the recorded pass results.
+A successful run prints a `PASS` line for each requested size, including the number of comparators, depth and SHA-256 of the decoded stream. The verifier reconstructs the networks from [components](parts/blocks.json) and [edits](parts/edits.json) and compares all 74,787,422 pairs in order. It checks the end of each file as well. It does not read the recorded pass results.
 
 The 100-input case has a [standalone LRAT proof](proofs/S100.lrat.gz). The eight larger networks have **compositional proofs**. They use checked LRAT proofs for smaller sorters, exhaustive checks of restricted inputs, and mathematical arguments including [the paper's packet lemma](https://hexagonmath.org/pdf/2612.05751v1#page=10). The [proof guide](PROOF.md) explains which step establishes each claim.
 
@@ -47,7 +59,7 @@ python3 -B -S networks/verify.py --json | cmp - networks/proofs/replay.json
 
 ## Read a network
 
-The filename `Sort_N_L_D.u32le.xz` gives the width, size and depth. Each XZ stream expands to exactly `8 * L` bytes. There is no header. Each record consists of two zero-based unsigned 32-bit little-endian wire indices. Put the smaller key on the first wire and the larger key on the second. The largest stream expands to 350,803,656 bytes. The example below processes one chunk at a time.
+The filename `Sort_N_L_D.u32le.xz` gives the width, size and depth. Each XZ stream expands to exactly `8 * L` bytes. There is no header. Each record consists of two zero-based unsigned 32-bit little-endian wire indices. Put the smaller key on the first wire and the larger key on the second. The largest stream expands to 350,803,560 bytes. The example below processes one chunk at a time.
 
 ```python
 import lzma

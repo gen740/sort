@@ -15,8 +15,8 @@ PARTS = json.loads((ROOT / "parts/blocks.json").read_text())
 EDITS = json.loads((ROOT / "parts/edits.json").read_text())
 TARGETS = {
     100: (1025, 28), 761: (16046, 59), 1536: (39651, 69), 4096: (133111, 86),
-    16384: (731729, 119), 32768: (1683911, 136), 131072: (8715143, 165),
-    262144: (19616369, 192), 524288: (43850457, 214),
+    16384: (731727, 119), 32768: (1683911, 136), 131072: (8715143, 165),
+    262144: (19616363, 192), 524288: (43850445, 214),
 }
 FACTS = {}
 
@@ -250,16 +250,29 @@ def axes(rows, cols, address):
 
 
 
-def test_branch(n, ray, seq, label):
-    # A zero outside the first row forces wire 1 low. Otherwise this is all
-    # that can reach the low edit. Reflect and complement for the high edit.
-    z = [0] * n
-    all_bits = (1 << (len(ray) + 1)) - 1
-    for j, pin in enumerate(ray):
-        z[pin] = all_bits ^ ((1 << (j+1)) - 1)
+def test_branch(n, ray, seq, label, pivot_wire=1):
+    # If the low pivot starts at one, zeros occupy only earlier rows.
+    # The high branch is obtained by reflection and complementation.
+    m = len(ray)
+    if pivot_wire == 1:
+        count = m + 1
+        z = [0] * n
+        all_bits = (1 << count) - 1
+        for j, pin in enumerate(ray):
+            z[pin] = all_bits ^ ((1 << (j+1)) - 1)
+    else:
+        require(pivot_wire == 2 and n == 4*m*m and ray == list(range(0, 4*m, 4)),
+                "two-row check requires the four-way grid")
+        # A diagram is determined by its two nonincreasing row lengths.
+        def cases():
+            for a in range(m+1):
+                for b in range(a+1):
+                    yield chain(ray[:a], (wire+1 for wire in ray[:b]))
+        z, count = planes(n, cases())
+        require(count == (m+1)*(m+2)//2, "two-row case count")
     lo, hi = z.copy(), z.copy()
     for a, b in seq:
-        require(b != 1 and a != n-2, "invalid bypass")
+        require(b != pivot_wire and a != n-1-pivot_wire, "invalid bypass")
         if lo[b]:
             lo[a], lo[b] = lo[a] | lo[b], lo[a] & lo[b]
         x, y = n-1-b, n-1-a
@@ -268,17 +281,18 @@ def test_branch(n, ray, seq, label):
         yield a, b
     monotone(lo, label)
     monotone(hi, label)
-    record(label, cases_per_side=len(ray)+1)
+    record(label, cases_per_side=count)
 
 
-def pivot(label, n, ray, seq):
+def pivot(label, n, ray, seq, *, pivot_wire=1):
+    low, high = pivot_wire, n-1-pivot_wire
     # Index edits before an original comparator. They never change the
     # relative order of gates outside the two bypass tracks.
     schedule = {}
     for suffix in ("l", "h"):
         for index, pin in EDITS[label+suffix]:
-            require(1 < pin < n-2 and index >= 0, "pivot port")
-            pair = (1, pin) if suffix == "l" else (n-1-pin, n-2)
+            require(low < pin < high and index >= 0, "pivot port")
+            pair = (low, pin) if suffix == "l" else (n-1-pin, high)
             schedule.setdefault(index, []).append(pair)
 
     def edit():
@@ -287,7 +301,8 @@ def pivot(label, n, ray, seq):
         for i, (a, b) in enumerate(seq):
             if i in schedule:
                 yield from schedule.pop(i)
-            if a == 1 or b == n-2:
+            require(b != low and a != high, "invalid original bypass")
+            if a == low or b == high:
                 removed += 1
             else:
                 retained += 1
@@ -297,7 +312,7 @@ def pivot(label, n, ray, seq):
         inserted = len(EDITS[label+"l"]) + len(EDITS[label+"h"])
         record("edit_" + label, old=retained+removed, removed=removed, inserted=inserted)
 
-    yield from test_branch(n, ray, edit(), "pivot_" + label)
+    yield from test_branch(n, ray, edit(), "pivot_" + label, pivot_wire)
 
 
 def raw_narrow(k):
@@ -572,7 +587,11 @@ def big_merger(m, k):
     else:
         require((m,k) in ((64,4), (128,2), (256,4)), "geometry")
         source = replace_stream(m, k, "G64x4" if k == 4 else "G128x2")
-    yield from pivot(f"{m}_{k}", n, list(range(0, m*k, k)), source)
+    first = list(range(0, m*k, k))
+    merger = pivot(f"{m}_{k}", n, first, source)
+    if k == 4:
+        merger = pivot(f"{m}_4_row3", n, first, merger, pivot_wire=2)
+    yield from merger
 
 
 def expand(n):

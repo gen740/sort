@@ -11,6 +11,10 @@ This construction gives **S(100) ≤ 1,025**. It saves **6 comparators and 4 lay
 > **Follow-up · [Nine sorting networks, from 100 to 524,288 inputs](networks/README.md)**
 > The collection includes this 100-input circuit and eight more. Each uses fewer comparators at equal or lower depth than its entry in Table 1 of the paper above. For example, the [4,096-input construction](networks/PROOF.md#4096-inputs) goes from 133,119 comparators in 90 layers to **133,111 in 86**. [Check the circuits and proofs](networks/README.md#verify-the-results) with Python.
 
+**December 24, 2026 · [Three further reductions](networks/README.md#three-further-reductions)**
+
+The 16,384-, 262,144- and 524,288-input networks now use 2, 6 and 12 fewer comparators, respectively, at the same depths as in the first release of the nine networks.
+
 ![Four 25-input sorters feed two grid mergers and a final 97-comparator join.](construction.svg)
 
 ## Circuit diagram

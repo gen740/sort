@@ -68,9 +68,14 @@
       "old": 10007411,
       "removed": 8
     },
+    "edit_256_4_row3": {
+      "inserted": 8,
+      "old": 10007409,
+      "removed": 14
+    },
     "edit_256_8": {
       "inserted": 6,
-      "old": 22111715,
+      "old": 22111703,
       "removed": 16
     },
     "edit_4096": {
@@ -82,6 +87,11 @@
       "inserted": 4,
       "old": 366355,
       "removed": 6
+    },
+    "edit_64_4_row3": {
+      "inserted": 8,
+      "old": 366353,
+      "removed": 10
     },
     "grid_12x16": {
       "joint_zero_counts": 12495,
@@ -116,6 +126,9 @@
     "pivot_256_4": {
       "cases_per_side": 257
     },
+    "pivot_256_4_row3": {
+      "cases_per_side": 33153
+    },
     "pivot_256_8": {
       "cases_per_side": 257
     },
@@ -124,6 +137,9 @@
     },
     "pivot_64_4": {
       "cases_per_side": 65
+    },
+    "pivot_64_4_row3": {
+      "cases_per_side": 2145
     },
     "rect_1024": {
       "after": [
@@ -323,12 +339,12 @@
       "sha256_decoded": "1a794440b565844e3e6114f11d7c49a34dd90b667c1cd34274817a9bdf6dceed"
     },
     {
-      "bytes": 5853832,
-      "comparators": 731729,
+      "bytes": 5853816,
+      "comparators": 731727,
       "depth": 119,
       "inputs": 16384,
-      "name": "Sort_16384_731729_119.u32le.xz",
-      "sha256_decoded": "a3d0b09dca59ed536bdf85ccbf51edd06f604a35108e130f1f45d7b8d2375817"
+      "name": "Sort_16384_731727_119.u32le.xz",
+      "sha256_decoded": "e0fb31a1bcfbc11ef40a37de819b07aabf8b45abdf47e7e8ad78b809e4dcd503"
     },
     {
       "bytes": 13471288,
@@ -347,20 +363,20 @@
       "sha256_decoded": "c360987d25283c7e4ad8cbb14c8614be6a8603cfda6be89bd62a56f3e40b7a67"
     },
     {
-      "bytes": 156930952,
-      "comparators": 19616369,
+      "bytes": 156930904,
+      "comparators": 19616363,
       "depth": 192,
       "inputs": 262144,
-      "name": "Sort_262144_19616369_192.u32le.xz",
-      "sha256_decoded": "da24c92c31ccd07f403851afe435a6f50523a4cd35c16ec181ed3a299d168875"
+      "name": "Sort_262144_19616363_192.u32le.xz",
+      "sha256_decoded": "f43cf936b22ae0379329fe4e87e5e02dcabf2c75dad9a923a9fcdfc59bff1f65"
     },
     {
-      "bytes": 350803656,
-      "comparators": 43850457,
+      "bytes": 350803560,
+      "comparators": 43850445,
       "depth": 214,
       "inputs": 524288,
-      "name": "Sort_524288_43850457_214.u32le.xz",
-      "sha256_decoded": "f88393e5f691e3122b2f8fa8d19204a6d26c070f7533a80a6991f046534da3c6"
+      "name": "Sort_524288_43850445_214.u32le.xz",
+      "sha256_decoded": "217dfe4bd1df297dd60de5b38143d2c8fdc52989b50cd34d326ff61ee0232a75"
     }
   ]
 }
