@@ -7,6 +7,10 @@
 
 This construction gives **S(100) ≤ 1,025**. It saves **6 comparators and 4 layers** relative to the [1,031-comparator, 32-layer network](https://github.com/iwiwi/algorithm-proofs/blob/0fc79fc323bea0cfd62cad432a3cd0c9507f429f/02-Smaller-sorting-networks-for-23-input-sizes/networks/small/Sort_100_1031_32.json) in [*Smaller sorting networks for 23 input sizes*, Table 1, 22 December 2026](https://hexagonmath.org/pdf/2612.05751v1#page=2). The comparison concerns these two explicit circuits. The minimum possible size for 100 inputs remains open here.
 
+> [!TIP]
+> **Follow-up · [Nine sorting networks, from 100 to 524,288 inputs](networks/README.md)**
+> The collection includes this 100-input circuit and eight more. Each uses fewer comparators at equal or lower depth than its entry in Table 1 of the paper above. For example, the [4,096-input construction](networks/PROOF.md#4096-inputs) goes from 133,119 comparators in 90 layers to **133,111 in 86**. [Check the circuits and proofs](networks/README.md#verify-the-results) with Python.
+
 ![Four 25-input sorters feed two grid mergers and a final 97-comparator join.](construction.svg)
 
 ## Circuit diagram
