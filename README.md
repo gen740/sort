@@ -13,8 +13,12 @@
 The 28-layer construction gives **S(100) ≤ 1,025**. It saves **6 comparators and 4 layers** relative to the [1,031-comparator, 32-layer network](https://github.com/iwiwi/algorithm-proofs/blob/0fc79fc323bea0cfd62cad432a3cd0c9507f429f/02-Smaller-sorting-networks-for-23-input-sizes/networks/small/Sort_100_1031_32.json) in [*Smaller sorting networks for 23 input sizes*, Table 1, 22 December 2026](https://hexagonmath.org/pdf/2612.05751v1#page=2). The comparison concerns these two explicit circuits. The minimum possible size for 100 inputs remains open here.
 
 > [!TIP]
-> **Follow-up · [Nine sorting networks, from 100 to 524,288 inputs](networks/README.md)**
-> The collection includes this 100-input circuit and eight more. Each uses fewer comparators at equal or lower depth than its entry in Table 1 of the paper above. For example, the [4,096-input construction](networks/PROOF.md#4096-inputs) goes from 133,119 comparators in 90 layers to **133,111 in 86**. [Check the circuits and proofs](networks/README.md#verify-the-results) with Python.
+> **December 24 follow-up · [Nine sorting networks, from 100 to 524,288 inputs](networks/README.md#december-24-archive)**
+> The December 24 collection includes this 100-input circuit and eight more. Each uses fewer comparators at equal or lower depth than its entry in Table 1 of the paper above. For example, the [4,096-input construction](networks/PROOF.md#4096-inputs) goes from 133,119 comparators in 90 layers to **133,111 in 86**. [Check the circuits and proofs](networks/README.md#verify-the-results) with Python.
+
+## December 26 update
+
+The [current collection of verified sorting networks](networks/README.md) now contains 25 non-dominated size/depth points across 21 input sizes. It adds **226/15 (35 inputs), 240/15 (36 inputs), 374/18 (49 inputs)** and 15 larger circuits, including **43,848,909/212 (524,288 inputs)**. The [new circuit files, sources and proof instructions](networks/updates/2026-12-26/README.md) distinguish the search methods and verification. The original 100-input constructions below are unchanged.
 
 ## 26-layer variant
 
@@ -22,10 +26,11 @@ The 28-layer construction gives **S(100) ≤ 1,025**. It saves **6 comparators a
 
 ## Circuit versions
 
-These earlier versions were published on **December 24, 2026**. Each link pins the circuits, proofs and verification code to the same commit.
+Updates 1 and 2 were published on **December 24, 2026**. Each link pins the circuits, proofs and verification code to the same commit.
 
 | Version | Commit | What changed |
 |---|---|---|
+| Update 3 | [December 26 results](networks/updates/2026-12-26/README.md) | Added 18 circuits; collected 25 non-dominated points across 21 widths. |
 | Update 2 | [`5008daf`](https://github.com/gen740/sort/tree/5008daf8b9f3458ebbc4ce3ef3a9305645a21dd2/networks) | [Three further reductions](networks/README.md#three-further-reductions) at unchanged depths. The 524,288-input network now uses 43,850,445 comparators in 214 layers. |
 | Update 1 | [`06b50b1`](https://github.com/gen740/sort/tree/06b50b1f7b63199bd0ff75e90ceb8ab43967d8e8/networks) | Added eight input sizes. The first 524,288-input network used 43,850,457 comparators in 214 layers. |
 | Original | [`cc0af96`](https://github.com/gen740/sort/tree/cc0af965612c1688956d47c0bd573498fa4b2dc8) | Published the 100-input network with 1,025 comparators in 28 layers. |

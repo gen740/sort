@@ -1,4 +1,40 @@
-# Nine sorting networks from 100 to 524,288 inputs
+# Sorting networks: current collection and earlier archive
+
+**December 26, 2026 update.** The table below collects the non-dominated size/depth points among the verified circuits in this repository, including 18 new circuits across 17 sizes. In particular, 35, 36 and 49 inputs have improvements at the cited shallow depths; larger sizes have additional constructions up to 524,288 inputs. A point is omitted only when another circuit in this collection is no larger and no deeper, and improves at least one metric. The earlier files and proofs are retained. This is a collection of explicit upper bounds, not a claim of global optimality or priority.
+
+[Machine-readable best points (CSV)](best.csv) · [New circuits and proof instructions](updates/2026-12-26/README.md) · [December 24 archive](#december-24-archive)
+
+| Inputs | Comparators | Layers | Circuit | Verification | Added |
+|---:|---:|---:|---|---|---|
+| 35 | 226 | 15 | [download](updates/2026-12-26/small/networks/Sort_35_226_15.json) | [proof](updates/2026-12-26/small/proofs/Sort_35_226_15.lrat.gz) | New |
+| 36 | 240 | 15 | [download](updates/2026-12-26/small/networks/Sort_36_240_15.json) | [proof](updates/2026-12-26/small/proofs/Sort_36_240_15.lrat.gz) | New |
+| 49 | 374 | 18 | [download](updates/2026-12-26/small/networks/Sort_49_374_18.json) | [proof](updates/2026-12-26/small/proofs/Sort_49_374_18.lrat.gz) | New |
+| 100 | 1,025 | 28 | [download](circuits/Sort_100_1025_28.u32le.xz) | [proof](PROOF.md) | Dec 24 |
+| 100 | 1,029 | 26 | [download](../Sort_100_1029_26.json) | [proof](../Sort_100_1029_26.lrat.gz) | Dec 24 |
+| 112 | 1,193 | 31 | [download](updates/2026-12-26/compositional/circuits/Sort_112_1193_31.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 192 | 2,527 | 37 | [download](updates/2026-12-26/compositional/circuits/Sort_192_2527_37.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 200 | 2,696 | 39 | [download](updates/2026-12-26/compositional/circuits/Sort_200_2696_39.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 208 | 2,815 | 40 | [download](updates/2026-12-26/compositional/circuits/Sort_208_2815_40.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 240 | 3,375 | 40 | [download](updates/2026-12-26/compositional/circuits/Sort_240_3375_40.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 761 | 16,045 | 62 | [download](updates/2026-12-26/compositional/circuits/Sort_761_16045_62.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 761 | 16,046 | 59 | [download](circuits/Sort_761_16046_59.u32le.xz) | [proof](PROOF.md) | Dec 24 |
+| 768 | 16,161 | 62 | [download](updates/2026-12-26/compositional/circuits/Sort_768_16161_62.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 1,024 | 23,031 | 57 | [download](updates/2026-12-26/compositional/circuits/Sort_1024_23031_57.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 1,536 | 39,639 | 75 | [download](updates/2026-12-26/compositional/circuits/Sort_1536_39639_75.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 1,536 | 39,651 | 69 | [download](circuits/Sort_1536_39651_69.u32le.xz) | [proof](PROOF.md) | Dec 24 |
+| 2,048 | 55,911 | 72 | [download](updates/2026-12-26/compositional/circuits/Sort_2048_55911_72.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 3,072 | 95,145 | 91 | [download](updates/2026-12-26/compositional/circuits/Sort_3072_95145_91.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 3,072 | 95,153 | 86 | [download](updates/2026-12-26/compositional/circuits/Sort_3072_95153_86.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 4,096 | 133,099 | 83 | [download](updates/2026-12-26/compositional/circuits/Sort_4096_133099_83.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 16,384 | 731,727 | 119 | [download](circuits/Sort_16384_731727_119.u32le.xz) | [proof](PROOF.md) | Dec 24 |
+| 32,768 | 1,683,911 | 136 | [download](circuits/Sort_32768_1683911_136.u32le.xz) | [proof](PROOF.md) | Dec 24 |
+| 131,072 | 8,715,143 | 165 | [download](circuits/Sort_131072_8715143_165.u32le.xz) | [proof](PROOF.md) | Dec 24 |
+| 262,144 | 19,615,339 | 190 | [download](updates/2026-12-26/compositional/circuits/Sort_262144_19615339_190.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+| 524,288 | 43,848,909 | 212 | [download](updates/2026-12-26/compositional/circuits/Sort_524288_43848909_212.u32le.xz) | [proof](updates/2026-12-26/README.md#compositional-proofs) | New |
+
+A smaller comparator count and a smaller depth are separate objectives, so the 100-, 761-, 1,536- and 3,072-input trade-offs are retained. Circuit counts and depths do not imply a particular CPU speedup.
+
+## December 24 archive
 
 This collection adds eight networks to the [original 100-input example](../README.md). Each row below uses fewer comparators and has equal or lower depth than the **This work** columns of [Takuya Akiba, *Smaller sorting networks for 23 input sizes*, Table 1, v1 (22 December 2026)](https://hexagonmath.org/pdf/2612.05751v1#page=2). The table covers the nine improved sizes out of the paper's 23. It makes no claim of optimality or priority over other work.
 
